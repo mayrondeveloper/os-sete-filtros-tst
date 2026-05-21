@@ -1,0 +1,24 @@
+{
+  "name": "russomano-7-filtros-tst",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de captura — Os 7 Filtros do TST · Russomano Educação",
+  "scripts": {
+    "dev": "concurrently -k -n css,assets,serve -c yellow,cyan,green \"npm:dev:css\" \"npm:dev:assets\" \"npm:dev:serve\"",
+    "dev:css": "tailwindcss -i src/css/input.css -o dist/css/output.css --watch",
+    "dev:assets": "chokidar \"src/index.html\" \"src/js/**/*.js\" \"src/img/**\" -c \"npm run build:assets\" --initial",
+    "dev:serve": "serve dist -p 3000 -L",
+    "build:assets": "node scripts/build-assets.js",
+    "build:css": "tailwindcss -i src/css/input.css -o dist/css/output.css --minify",
+    "build": "rm -rf dist && npm run build:assets && npm run build:css",
+    "preview": "serve dist -p 3000 -L"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.16",
+    "chokidar-cli": "^3.0.0",
+    "concurrently": "^9.1.2",
+    "serve": "^14.2.4",
+    "tailwindcss": "^3.4.17"
+  }
+}

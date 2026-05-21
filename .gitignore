@@ -1,0 +1,11 @@
+node_modules/
+dist/
+_originals/
+.DS_Store
+.env
+.env.local
+*.log
+.cache/
+.parcel-cache/
+.vscode/
+.idea/
